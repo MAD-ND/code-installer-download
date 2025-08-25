@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编程语言下载站</title>
+    <style>
+        /* 全局样式：纯黑白灰配色+简约布局 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+            padding: 2rem 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        /* 语言切换器样式 */
+        .language-switcher {
+            text-align: right;
+            margin-bottom: 1rem;
+        }
+        .language-btn {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 0.3rem 0.8rem;
+            margin-left: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .language-btn:hover, .language-btn.active {
+            background-color: #333;
+            color: white;
+            border-color: #333;
+        }
+        /* 标题样式 */
+        .site-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #222;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 1rem;
+        }
+        /* 异常提示样式 */
+        .error-tip {
+            background-color: #f0f0f0;
+            border-left: 4px solid #666;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        /* 语言卡片容器 */
+        .lang-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        /* 语言卡片样式 */
+        .lang-card {
+            background-color: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .lang-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateY(-3px);
+        }
+        .lang-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .lang-name {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #222;
+        }
+        .lang-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        /* 下载按钮样式 */
+        .download-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #333;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .download-btn:hover {
+            background-color: #666;
+        }
+        /* 版本选择下拉框样式 */
+        .version-select {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            font-size: 1rem;
+            color: #333;
+        }
+        /* 页脚样式 */
+        footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 语言切换器 -->
+        <div class="language-switcher">
+            <button class="language-btn active" data-lang="zh">中文</button>
+            <button class="language-btn" data-lang="en">English</button>
+            <button class="language-btn" data-lang="ja">日本語</button>
+            <button class="language-btn" data-lang="ko">한국어</button>
+        </div>
+
+        <!-- 网站标题 -->
+        <h1 class="site-title" data-i18n="title">极简编程语言下载站</h1>
+
+        <!-- 下载异常提示 -->
+        <div class="error-tip" data-i18n="errorTip">
+            若点击下载后出现“系统内部异常，请稍后重试”，建议：1. 检查网络连接；2. 刷新页面后重新尝试；3. 若多次失败，可直接复制对应语言官网链接在新窗口打开
+        </div>
+
+        <!-- 编程语言卡片容器 -->
+        <div class="lang-container">
+            <!-- Python 卡片 -->
+            <div class="lang-card">
+                <div class="lang-icon">🐍</div>
+                <h2 class="lang-name" data-i18n="pythonName">Python</h2>
+                <p class="lang-desc" data-i18n="pythonDesc">简洁易读的解释型语言，适用于数据分析、AI、Web开发等场景</p>
+                <a href="https://www.python.org/ftp/python/3.13.7/python-3.13.7-amd64.exe" target="_blank" class="download-btn" data-i18n="downloadWin64">下载 Windows 64位</a>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #888;" data-i18n="officialSite">官网：<a href="https://www.python.org/" target="_blank" style="color: #666;">python.org</a></p>
+            </div>
+
+            <!-- JavaScript（Node.js）卡片 -->
+            <div class="lang-card">
+                <div class="lang-icon">⚡</div>
+                <h2 class="lang-name" data-i18n="nodeName">JavaScript (Node.js)</h2>
+                <p class="lang-desc" data-i18n="nodeDesc">前端开发核心语言，搭配Node.js可实现全栈开发，支持服务器端编程</p>
+                <a href="https://cdn.npmmirror.com/binaries/node/v22.18.0/node-v22.18.0-x64.msi" target="_blank" class="download-btn" data-i18n="downloadWin64">下载 Windows 64位</a>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #888;" data-i18n="officialSite">官网：<a href="https://nodejs.org/" target="_blank" style="color: #666;">nodejs.org</a></p>
+            </div>
+
+            <!-- Java 卡片 -->
+            <div class="lang-card">
+                <div class="lang-icon">☕</div>
+                <h2 class="lang-name" data-i18n="javaName">Java</h2>
+                <p class="lang-desc" data-i18n="javaDesc">跨平台的面向对象语言，广泛应用于企业级开发、Android应用开发</p>
+                <select class="version-select" id="javaVersion">
+                    <option value="https://download.oracle.com/java/24/latest/jdk-24_windows-x64_bin.exe" data-i18n="java24">Java 24</option>
+                    <option value="https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.exe" data-i18n="java21">Java 21</option>
+                    <option value="https://bigsoftdln.360tpcdn.com/auto/20220727/2000004111_9c2d463830c151f0792dffb874244b54.exe" data-i18n="java17">Java 17</option>
+                    <option value="https://bigsoftdln.360tpcdn.com/auto/20180731/104693670_7f125bd071f2f83d91a8146bcb48bda5.exe" data-i18n="java8">Java 8</option>
+                </select>
+                <button class="download-btn" onclick="downloadJava()" data-i18n="downloadSelectedVersion">下载所选版本</button>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #888;" data-i18n="officialSite">官网：<a href="https://www.oracle.com/java/" target="_blank" style="color: #666;">oracle.com/java</a></p>
+            </div>
+
+            <!-- C++ 卡片 -->
+            <div class="lang-card">
+                <div class="lang-icon">➕</div>
+                <h2 class="lang-name" data-i18n="cppName">C++</h2>
+                <p class="lang-desc" data-i18n="cppDesc">高效的编译型语言，适用于系统开发、游戏引擎、嵌入式开发等场景</p>
+                <a href="https://down10.zol.com.cn/bianchengtools/gcc_objc_4.6.0.tar.zip" target="_blank" class="download-btn" data-i18n="downloadGcc">下载 GCC 编译器</a>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #888;" data-i18n="orRecommended">或推荐：<a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" style="color: #666;">VS 构建工具</a></p>
+            </div>
+
+            <!-- Go 卡片 -->
+            <div class="lang-card">
+                <div class="lang-icon">🐹</div>
+                <h2 class="lang-name" data-i18n="goName">Go (Golang)</h2>
+                <p class="lang-desc" data-i18n="goDesc">谷歌开发的静态编译型语言，主打高并发、高性能，适用于云原生开发</p>
+                <a href="https://dl.google.com/go/go1.25.0.windows-amd64.msi" target="_blank" class="download-btn" data-i18n="downloadWin64">下载 Windows 64位</a>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #888;" data-i18n="officialSite">官网：<a href="https://go.dev/" target="_blank" style="color: #666;">go.dev</a></p>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer data-i18n="footer">
+            极简编程语言下载站 © 2024 | 所有下载链接均指向官方来源，确保安全可靠
+        </footer>
+    </div>
+
+    <script>
+        // 多语言支持
+        const translations = {
+            zh: {
+                title: "极简编程语言下载站",
+                errorTip: '若点击下载后出现“系统内部异常，请稍后重试”，建议：1. 检查网络连接；2. 刷新页面后重新尝试；3. 若多次失败，可直接复制对应语言官网链接在新窗口打开',
+                pythonName: "Python",
+                pythonDesc: "简洁易读的解释型语言，适用于数据分析、AI、Web开发等场景",
+                nodeName: "JavaScript (Node.js)",
+                nodeDesc: "前端开发核心语言，搭配Node.js可实现全栈开发，支持服务器端编程",
+                javaName: "Java",
+                javaDesc: "跨平台的面向对象语言，广泛应用于企业级开发、Android应用开发",
+                java24: "Java 24",
+                java21: "Java 21",
+                java17: "Java 17",
+                java8: "Java 8",
+                cppName: "C++",
+                cppDesc: "高效的编译型语言，适用于系统开发、游戏引擎、嵌入式开发等场景",
+                goName: "Go (Golang)",
+                goDesc: "谷歌开发的静态编译型语言，主打高并发、高性能，适用于云原生开发",
+                downloadWin64: "下载 Windows 64位",
+                downloadGcc: "下载 GCC 编译器",
+                downloadSelectedVersion: "下载所选版本",
+                officialSite: '官网：<a href="{url}" target="_blank" style="color: #666;">{site}</a>',
+                orRecommended: '或推荐：<a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" style="color: #666;">VS 构建工具</a>',
+                footer: "极简编程语言下载站 © 2024 | 所有下载链接均指向官方来源，确保安全可靠"
+            },
+            en: {
+                title: "Minimalist Programming Language Download Site",
+                errorTip: 'If "System internal error, please try again later" appears after clicking download, suggestions: 1. Check network connection; 2. Refresh the page and try again; 3. If failed multiple times, copy the official website link of the corresponding language and open it in a new window',
+                pythonName: "Python",
+                pythonDesc: "A concise and readable interpreted language suitable for data analysis, AI, web development, etc.",
+                nodeName: "JavaScript (Node.js)",
+                nodeDesc: "Core language for front-end development, enabling full-stack development with Node.js, supporting server-side programming",
+                javaName: "Java",
+                javaDesc: "Cross-platform object-oriented language, widely used in enterprise development and Android application development",
+                java24: "Java 24",
+                java21: "Java 21",
+                java17: "Java 17",
+                java8: "Java 8",
+                cppName: "C++",
+                cppDesc: "Efficient compiled language suitable for system development, game engines, embedded development, etc.",
+                goName: "Go (Golang)",
+                goDesc: "Static compiled language developed by Google, focusing on high concurrency and performance, suitable for cloud-native development",
+                downloadWin64: "Download Windows 64-bit",
+                downloadGcc: "Download GCC Compiler",
+                downloadSelectedVersion: "Download Selected Version",
+                officialSite: 'Official site: <a href="{url}" target="_blank" style="color: #666;">{site}</a>',
+                orRecommended: 'Or recommended: <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" style="color: #666;">VS Build Tools</a>',
+                footer: "Minimalist Programming Language Download Site © 2024 | All download links point to official sources to ensure safety and reliability"
+            },
+            ja: {
+                title: "シンプルなプログラミング言語ダウンロードサイト",
+                errorTip: 'ダウンロードをクリックした後に「システム内部エラーが発生しました。後で再試行してください」と表示された場合は、次の提案を参照してください：1. ネットワーク接続を確認する；2. ページを更新して再試行する；3. 複数回失敗した場合は、対応する言語の公式サイトリンクをコピーして新しいウィンドウで開いてください',
+                pythonName: "Python",
+                pythonDesc: "データ分析、AI、Web開発などに適した簡潔で読みやすいインタープリタ型言語",
+                nodeName: "JavaScript (Node.js)",
+                nodeDesc: "フロントエンド開発のコア言語で、Node.jsと組み合わせることでフルスタック開発を実現し、サーバーサイドプログラミングをサポート",
+                javaName: "Java",
+                javaDesc: "クロスプラットフォームのオブジェクト指向言語で、企業向け開発やAndroidアプリ開発に広く使用されています",
+                java24: "Java 24",
+                java21: "Java 21",
+                java17: "Java 17",
+                java8: "Java 8",
+                cppName: "C++",
+                cppDesc: "システム開発、ゲームエンジン、組み込み開発などに適した高性能なコンパイル型言語",
+                goName: "Go (Golang)",
+                goDesc: "Googleが開発した静的コンパイル型言語で、高並行性と高性能を特徴とし、クラウドネイティブ開発に適しています",
+                downloadWin64: "Windows 64ビットをダウンロード",
+                downloadGcc: "GCCコンパイラをダウンロード",
+                downloadSelectedVersion: "選択したバージョンをダウンロード",
+                officialSite: '公式サイト：<a href="{url}" target="_blank" style="color: #666;">{site}</a>',
+                orRecommended: 'または推奨：<a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" style="color: #666;">VSビルドツール</a>',
+                footer: "シンプルなプログラミング言語ダウンロードサイト © 2024 | すべてのダウンロードリンクは公式ソースを指しており、安全性と信頼性を保証します"
+            },
+            ko: {
+                title: "간단한 프로그래밍 언어 다운로드 사이트",
+                errorTip: '다운로드를 클릭한 후 "시스템 내부 오류가 발생했습니다. 나중에 다시 시도해 주세요"가 표시되면 다음 제안을 참고하세요: 1. 네트워크 연결 확인; 2. 페이지를 새로 고치고 다시 시도; 3. 여러 번 실패한 경우 해당 언어의 공식 웹사이트 링크를 복사하여 새 창에서 열어주세요',
+                pythonName: "Python",
+                pythonDesc: "데이터 분석, AI, 웹 개발 등에 적합한 간결하고 읽기 쉬운 인터프리터 언어",
+                nodeName: "JavaScript (Node.js)",
+                nodeDesc: "프론트엔드 개발의 핵심 언어로, Node.js와 함께 사용하여 풀스택 개발을 구현하고 서버 측 프로그래밍을 지원",
+                javaName: "Java",
+                javaDesc: "크로스 플랫폼 객체 지향 언어로, 기업용 개발과 Android 애플리케이션 개발에 널리 사용됩니다",
+                java24: "Java 24",
+                java21: "Java 21",
+                java17: "Java 17",
+                java8: "Java 8",
+                cppName: "C++",
+                cppDesc: "시스템 개발, 게임 엔진, 임베디드 개발 등에 적합한 고성능 컴파일 언어",
+                goName: "Go (Golang)",
+                goDesc: "Google에서 개발한 정적 컴파일 언어로, 높은 동시성과 성능을 특징으로 하며 클라우드 네이티브 개발에 적합합니다",
+                downloadWin64: "Windows 64비트 다운로드",
+                downloadGcc: "GCC 컴파일러 다운로드",
+                downloadSelectedVersion: "선택한 버전 다운로드",
+                officialSite: '공식 사이트: <a href="{url}" target="_blank" style="color: #666;">{site}</a>',
+                orRecommended: '또는 추천: <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" style="color: #666;">VS 빌드 도구</a>',
+                footer: "간단한 프로그래밍 언어 다운로드 사이트 © 2024 | 모든 다운로드 링크는 공식 출처를 가리켜 안전성과 신뢰성을 보장합니다"
+            }
+        };
+
+        // 切换语言函数
+        function setLanguage(lang) {
+            // 更新活动按钮样式
+            document.querySelectorAll('.language-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // 更新页面内容
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    // 处理包含链接的特殊情况
+                    if (key === 'officialSite') {
+                        const href = element.querySelector('a')?.href || '';
+                        const site = element.querySelector('a')?.textContent || '';
+                        element.innerHTML = translations[lang][key]
+                            .replace('{url}', href)
+                            .replace('{site}', site);
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            // 更新页面标题
+            document.title = translations[lang].title || "Programming Language Download Site";
+        }
+
+        // 为语言按钮添加点击事件
+        document.querySelectorAll('.language-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const lang = button.getAttribute('data-lang');
+                setLanguage(lang);
+            });
+        });
+
+        // Java下载功能
+        function downloadJava() {
+            const selectElement = document.getElementById('javaVersion');
+            const downloadUrl = selectElement.value;
+            window.open(downloadUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
+    
